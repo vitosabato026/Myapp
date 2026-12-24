@@ -85,7 +85,7 @@ fun TeamScreen(
 
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
-            Card {
+            Card(highlight = true) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     TeamBadge(team, 60.dp)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -148,7 +148,7 @@ private fun Overview(snapshot: LeagueSnapshot, teamKey: String, onMatchClick: (M
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         rowItems.forEach { (v, l) ->
                             Card(Modifier.weight(1f), padding = 12.dp) {
-                                Text(v, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                                Text(v, style = AppTheme.score.copy(fontSize = 24.sp))
                                 Text(l, color = c.muted, style = MaterialTheme.typography.bodySmall)
                             }
                         }

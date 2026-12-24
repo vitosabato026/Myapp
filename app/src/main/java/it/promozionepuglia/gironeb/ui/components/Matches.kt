@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import it.promozionepuglia.gironeb.data.Match
 import it.promozionepuglia.gironeb.data.Teams
 import it.promozionepuglia.gironeb.ui.theme.AppTheme
@@ -45,16 +46,18 @@ fun MatchRow(m: Match, onClick: (Match) -> Unit, showRound: Boolean = false) {
             Modifier.width(58.dp).fillMaxHeight().padding(vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
         ) {
-            Text(
-                when {
-                    m.isLive -> minute ?: "LIVE"
-                    m.isForfeit -> "Tav."
-                    m.isPlayed -> "Fin."
-                    else -> kickoffTime(m.kickoff)
-                },
-                color = if (m.isLive) c.live else c.text2, style = MaterialTheme.typography.labelLarge,
-                fontWeight = if (m.isLive) FontWeight.Bold else FontWeight.Medium, maxLines = 1,
-            )
+            if (m.isLive) {
+                LivePill(minute ?: "LIVE")
+            } else {
+                Text(
+                    when {
+                        m.isForfeit -> "Tav."
+                        m.isPlayed -> "Fin."
+                        else -> kickoffTime(m.kickoff)
+                    },
+                    color = c.text2, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Medium, maxLines = 1,
+                )
+            }
             Text(
                 when {
                     m.isLive && minute != null -> "LIVE"
@@ -90,7 +93,7 @@ private fun TeamLine(key: String, goals: Int?, loser: Boolean, live: Boolean) {
         )
         if (goals != null) {
             Text(
-                "$goals", fontWeight = FontWeight.Bold,
+                "$goals", style = AppTheme.score.copy(fontSize = 17.sp),
                 color = when {
                     live -> c.live
                     loser -> c.muted

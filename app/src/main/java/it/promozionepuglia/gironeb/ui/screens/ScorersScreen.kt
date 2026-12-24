@@ -72,7 +72,7 @@ fun ScorersScreen(snapshot: LeagueSnapshot, scorers: List<Scorer>, onPlayerClick
                         Text(s.name, fontWeight = FontWeight.Medium)
                         Text(Teams.byKey(s.teamKey).name, color = c.muted, style = MaterialTheme.typography.bodySmall)
                     }
-                    Text("${s.goals}", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("${s.goals}", style = AppTheme.score.copy(fontSize = 20.sp))
                     Text(if (s.penalties > 0) "(${s.penalties})" else "", color = c.muted,
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(26.dp))
                 }
@@ -101,7 +101,7 @@ private fun Tile(
     Card(if (onClick != null) modifier.clickable(onClick = onClick) else modifier, padding = 12.dp) {
         Text(label, color = AppTheme.colors.muted, style = MaterialTheme.typography.labelMedium)
         if (suffix == null) {
-            Text(value, fontSize = 28.sp, fontWeight = FontWeight.Bold)
+            Text(value, style = AppTheme.score.copy(fontSize = 28.sp))
         } else {
             Text(value, fontWeight = FontWeight.Medium, maxLines = 1)
             Text(suffix, color = suffixColor, fontWeight = FontWeight.Bold)

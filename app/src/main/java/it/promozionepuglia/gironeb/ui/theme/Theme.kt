@@ -19,11 +19,16 @@ import androidx.compose.ui.unit.sp
 import it.promozionepuglia.gironeb.R
 import it.promozionepuglia.gironeb.data.ThemeMode
 
-/** Colori dell'app, uguali alle anteprime approvate. */
+/**
+ * Colori dell'app, stile "sportivo scuro": blu notte con accento lime (tema principale),
+ * e una versione chiara con accento verde. Contrasti verificati: testi e accenti ≥ 4,5:1.
+ */
 @Immutable
 data class AppColors(
     val bg: Color,
     val surface: Color,
+    /** Superficie rialzata: pillole, chip, righe evidenziate. */
+    val surface2: Color,
     val nav: Color,
     val line: Color,
     val divider: Color,
@@ -33,16 +38,16 @@ data class AppColors(
     val accent: Color,
     val onAccent: Color,
     val accent2: Color,
+    val win: Color,
+    val draw: Color,
+    val loss: Color,
+    val live: Color,
     val isDark: Boolean,
 ) {
-    val win = Color(0xFF1F7A45)
-    val draw = Color(0xFF6B7A90)
-    val loss = Color(0xFFC0392B)
-    val zonePromotion = Color(0xFF2E9E5B)
+    val zonePromotion get() = win
     val zonePlayoff get() = accent2
-    val zonePlayout get() = accent
-    val zoneRelegation = Color(0xFFE5484D)
-    val live = Color(0xFFE5484D)
+    val zonePlayout get() = if (isDark) Color(0xFFF0A830) else Color(0xFFB86E00)
+    val zoneRelegation get() = loss
 
     /** Grafici: gol fatti e subiti (validati per daltonismo e contrasto su entrambi i temi). */
     val chartFor get() = if (isDark) Color(0xFF3584D4) else Color(0xFF1F6FB2)
@@ -50,18 +55,20 @@ data class AppColors(
 }
 
 val LightAppColors = AppColors(
-    bg = Color(0xFFF4F6FA), surface = Color(0xFFFFFFFF), nav = Color(0xFFFFFFFF),
-    line = Color(0xFFDCE3EE), divider = Color(0xFFE8EDF4),
-    text = Color(0xFF142033), text2 = Color(0xFF34445C), muted = Color(0xFF5A6B82),
-    accent = Color(0xFFA65F00), onAccent = Color(0xFFFFFFFF), accent2 = Color(0xFF1F6FB2),
+    bg = Color(0xFFF2F4F8), surface = Color(0xFFFFFFFF), surface2 = Color(0xFFEDF1F6), nav = Color(0xFFFFFFFF),
+    line = Color(0xFFDDE3EC), divider = Color(0xFFE9EDF3),
+    text = Color(0xFF0E1626), text2 = Color(0xFF33425A), muted = Color(0xFF5B6B83),
+    accent = Color(0xFF3B7300), onAccent = Color(0xFFFFFFFF), accent2 = Color(0xFF1F6FB2),
+    win = Color(0xFF1F7A45), draw = Color(0xFF6B7A90), loss = Color(0xFFC62828), live = Color(0xFFC8282E),
     isDark = false,
 )
 
 val DarkAppColors = AppColors(
-    bg = Color(0xFF0F1A2B), surface = Color(0xFF172741), nav = Color(0xFF131F33),
-    line = Color(0xFF24385A), divider = Color(0xFF1C2D49),
-    text = Color(0xFFEEF2F8), text2 = Color(0xFFC9D4E3), muted = Color(0xFF9FB0C8),
-    accent = Color(0xFFF2B134), onAccent = Color(0xFF0F1A2B), accent2 = Color(0xFF5AB0FF),
+    bg = Color(0xFF0A101C), surface = Color(0xFF131B2B), surface2 = Color(0xFF1C2639), nav = Color(0xFF0E1523),
+    line = Color(0xFF22304A), divider = Color(0xFF1A2538),
+    text = Color(0xFFF1F4F9), text2 = Color(0xFFC3CDDB), muted = Color(0xFF8B9AB2),
+    accent = Color(0xFFC6F432), onAccent = Color(0xFF0A101C), accent2 = Color(0xFF5AB0FF),
+    win = Color(0xFF2FBF71), draw = Color(0xFF6B7A90), loss = Color(0xFFFF5A5F), live = Color(0xFFFF5A5F),
     isDark = true,
 )
 
@@ -122,4 +129,7 @@ fun PromozioneTheme(mode: ThemeMode, content: @Composable () -> Unit) {
 
 object AppTheme {
     val colors: AppColors @Composable get() = LocalAppColors.current
+
+    /** Punteggi e numeri: grassetto con cifre tabellari, così non "ballano" quando cambiano. */
+    val score = TextStyle(fontFamily = GoogleSans, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
 }

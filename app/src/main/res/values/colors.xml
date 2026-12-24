@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_bg">#F4F6FA</color>
-    <color name="ic_launcher_background">#0F1A2B</color>
+    <!-- L'app parte col tema scuro: stesso blu notte anche all'avvio, per non avere un lampo bianco. -->
+    <color name="splash_bg">#0A101C</color>
+    <color name="ic_launcher_background">#0A101C</color>
 </resources>

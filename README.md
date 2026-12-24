@@ -15,7 +15,7 @@ Ispirate a Sofascore:
 - **Squadra**: stella per seguirla; schede Panoramica (partita in corso o prossima, statistiche, grafico della posizione giornata per giornata, gol fatti e subiti per fascia di 15 minuti, rendimento in casa e fuori, partite senza subire e senza segnare, social), Partite, Marcatori.
 - **Giocatore**: gol, rigori, posizione tra i marcatori e gol partita per partita con i minuti.
 
-Tema chiaro, scuro o come il telefono (icona in alto a destra). Font Google Sans. I dati restano salvati per l'uso offline; trascina verso il basso per aggiornare.
+**Stile "sportivo scuro"** (dalla 0.2.0): tema scuro di serie, blu notte con accento lime, punteggi in grassetto a cifre tabellari, titoli di sezione in maiuscolo, minuto di gioco in una pillola rossa; icona con stemma e pallone (anche monocromatica per le icone a tema di Android 13+). Tema chiaro, scuro o come il telefono dall'icona in alto a destra; colori in `ui/theme/Theme.kt`, con contrasti verificati (testi e accenti ≥ 4,5:1). Font Google Sans. I dati restano salvati per l'uso offline; trascina verso il basso per aggiornare.
 
 ## Aggiornamenti e diretta
 
@@ -47,7 +47,7 @@ Tuttocampo.it è protetto da un controllo anti-bot (AWS WAF) che blocca la lettu
 
 ## Scaricare l'app
 
-L'APK di test più recente è in [`dist/PromozioneB-0.1.0-debug.apk`](dist/PromozioneB-0.1.0-debug.apk) (Android 8 o successivo, firmato con la chiave di debug): scaricalo sul telefono, aprilo e consenti l'installazione da quella fonte se Android lo chiede.
+L'APK di test più recente è in [`dist/PromozioneB-0.2.0-debug.apk`](dist/PromozioneB-0.2.0-debug.apk) (Android 8 o successivo, firmato con la chiave di debug): scaricalo sul telefono, aprilo e consenti l'installazione da quella fonte se Android lo chiede. Se avevi la 0.1.0, disinstallala prima: è firmata con un'altra chiave di debug e Android non accetta l'aggiornamento sopra.
 
 ## Compilare
 

@@ -31,8 +31,9 @@ class SettingsStore(private val context: Context) {
     private val permissionAskedKey = booleanPreferencesKey("notification_permission_asked")
     private val favoriteKey = stringPreferencesKey("favorite_team")
 
+    /** Di serie il tema scuro, quello principale dell'app. */
     val themeMode: Flow<ThemeMode> = context.dataStore.data.map { prefs ->
-        prefs[themeKey]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.SYSTEM
+        prefs[themeKey]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.DARK
     }
 
     /** Di serie i gol di tutto il girone. */

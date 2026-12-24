@@ -2,29 +2,20 @@ package it.promozionepuglia.gironeb.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalContext
-import androidx.core.content.ContextCompat
-import it.promozionepuglia.gironeb.data.GoalAlerts
-import it.promozionepuglia.gironeb.data.Match
-import it.promozionepuglia.gironeb.data.Teams
-import it.promozionepuglia.gironeb.notifications.GoalNotifier
-import it.promozionepuglia.gironeb.ui.screens.MatchScreen
-import it.promozionepuglia.gironeb.ui.screens.PlayerScreen
-import it.promozionepuglia.gironeb.data.Scorer
-import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Article
@@ -33,12 +24,15 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.NotificationsOff
 import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
@@ -50,15 +44,20 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -68,11 +67,18 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import it.promozionepuglia.gironeb.data.GoalAlerts
 import it.promozionepuglia.gironeb.data.LeagueSnapshot
+import it.promozionepuglia.gironeb.data.Match
+import it.promozionepuglia.gironeb.data.Scorer
+import it.promozionepuglia.gironeb.data.Teams
 import it.promozionepuglia.gironeb.data.ThemeMode
+import it.promozionepuglia.gironeb.notifications.GoalNotifier
 import it.promozionepuglia.gironeb.ui.screens.HomeScreen
+import it.promozionepuglia.gironeb.ui.screens.MatchScreen
 import it.promozionepuglia.gironeb.ui.screens.MatchesScreen
 import it.promozionepuglia.gironeb.ui.screens.NewsScreen
+import it.promozionepuglia.gironeb.ui.screens.PlayerScreen
 import it.promozionepuglia.gironeb.ui.screens.ScorersScreen
 import it.promozionepuglia.gironeb.ui.screens.StandingsScreen
 import it.promozionepuglia.gironeb.ui.screens.TeamScreen
@@ -129,12 +135,16 @@ fun AppRoot(viewModel: AppViewModel, pendingRoute: String? = null, onPendingRout
         topBar = {
             TopAppBar(
                 title = {
-                    Column {
-                        Text(
-                            if (currentTab == null || currentTab == Tab.HOME) "Promozione B" else currentTab.label,
-                            style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
-                        )
-                        Text("Puglia · Girone B · 2026/27", style = androidx.compose.material3.MaterialTheme.typography.labelMedium, color = c.muted)
+                    // Barretta d'accento e titolo in maiuscolo, in stile app sportiva.
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Box(Modifier.size(width = 4.dp, height = 30.dp).clip(RoundedCornerShape(2.dp)).background(c.accent))
+                        Column {
+                            Text(
+                                (if (currentTab == null || currentTab == Tab.HOME) "Promozione B" else currentTab.label).uppercase(),
+                                style = androidx.compose.material3.MaterialTheme.typography.titleLarge, letterSpacing = 0.5.sp,
+                            )
+                            Text("Puglia · Girone B · 2026/27", style = androidx.compose.material3.MaterialTheme.typography.labelMedium, color = c.muted)
+                        }
                     }
                 },
                 navigationIcon = {

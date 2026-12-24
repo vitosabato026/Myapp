@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Stemma lime con pallone, dentro la zona sicura dell'icona adattiva (cerchio di 66 dp). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#F2B134"
-        android:strokeWidth="4"
-        android:pathData="M54,30a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
-    <path
-        android:fillColor="#F2B134"
-        android:pathData="M54,42l9,6.5 -3.4,10.5h-11.2l-3.4,-10.5z" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#F2B134"
-        android:strokeWidth="3"
-        android:strokeLineCap="round"
-        android:pathData="M54,42V31M63,48.5l10,-4M59.6,59l6.5,9M48.4,59l-6.5,9M45,48.5l-10,-4" />
+    <path android:fillColor="#C6F432" android:pathData="M54,23L79,31.5V52C79,68.5 67.5,79.5 54,85C40.5,79.5 29,68.5 29,52V31.5Z" />
+    <path android:fillColor="#0A101C" android:pathData="M54,38.00a15.00,15.00 0,1 1,0 30.00a15.00,15.00 0,1 1,0 -30.00z" />
+    <group>
+        <clip-path android:pathData="M54,39.00a14.00,14.00 0,1 1,0 28.00a14.00,14.00 0,1 1,0 -28.00z" />
+        <path android:fillColor="#C6F432" android:pathData="M57.88,32.66L60.28,40.04L54.00,44.60L47.72,40.04L50.12,32.66ZM74.54,50.40L68.27,54.96L61.99,50.40L64.39,43.03L72.15,43.03ZM62.82,71.74L56.54,67.17L58.94,59.80L66.70,59.80L69.09,67.17ZM38.91,67.17L41.30,59.80L49.06,59.80L51.46,67.17L45.18,71.74ZM35.85,43.03L43.61,43.03L46.01,50.40L39.73,54.96L33.46,50.40Z" />
+    </group>
+    <path android:fillColor="#C6F432" android:pathData="M54.00,47.40L59.33,51.27L57.29,57.53L50.71,57.53L48.67,51.27Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#C6F432" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M54.00,47.40L54.00,43.80M59.33,51.27L62.75,50.16M57.29,57.53L59.41,60.44M50.71,57.53L48.59,60.44M48.67,51.27L45.25,50.16" />
 </vector>

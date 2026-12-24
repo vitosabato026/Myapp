@@ -24,7 +24,9 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -90,24 +92,53 @@ private fun teamLogo(key: String): Int? = when (key) {
     else -> null
 }
 
+/**
+ * Scheda arrotondata. [highlight] aggiunge in cima una sfumatura del colore d'accento,
+ * per le schede principali (partita, squadra seguita, big match).
+ */
 @Composable
-fun Card(modifier: Modifier = Modifier, padding: Dp = 16.dp, content: @Composable ColumnScope.() -> Unit) {
+fun Card(
+    modifier: Modifier = Modifier,
+    padding: Dp = 16.dp,
+    highlight: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val c = AppTheme.colors
+    val background = if (highlight) {
+        Brush.verticalGradient(0f to c.accent.copy(alpha = if (c.isDark) 0.16f else 0.10f), 0.7f to c.surface)
+    } else {
+        SolidColor(c.surface)
+    }
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(AppTheme.colors.surface)
+            .clip(RoundedCornerShape(16.dp))
+            .background(background)
             .padding(padding),
         content = content,
     )
 }
 
+/** Titolo di sezione in maiuscolo spaziato, come nelle app sportive. */
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier, trailing: @Composable (() -> Unit)? = null) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        Text(
+            text.uppercase(), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp, color = AppTheme.colors.text2, modifier = Modifier.weight(1f),
+        )
         trailing?.invoke()
     }
+}
+
+/** Pillola rossa del minuto di gioco (o "LIVE" prima del fischio d'inizio). */
+@Composable
+fun LivePill(text: String) {
+    val c = AppTheme.colors
+    Text(
+        text, color = c.live, style = AppTheme.score.copy(fontSize = 12.sp), maxLines = 1,
+        modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(c.live.copy(alpha = 0.14f)).padding(horizontal = 6.dp, vertical = 2.dp),
+    )
 }
 
 /** Quadratino V/N/P per il risultato visto da una squadra. */

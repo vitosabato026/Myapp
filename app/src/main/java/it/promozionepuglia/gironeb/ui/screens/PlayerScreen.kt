@@ -105,7 +105,7 @@ fun PlayerScreen(
 @Composable
 private fun Stat(label: String, value: String, modifier: Modifier) {
     Card(modifier, padding = 12.dp) {
-        Text(value, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text(value, style = AppTheme.score.copy(fontSize = 26.sp))
         Text(label, color = AppTheme.colors.muted, style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import it.promozionepuglia.gironeb.data.TableEntry
 import it.promozionepuglia.gironeb.data.Teams
 import it.promozionepuglia.gironeb.ui.theme.AppColors
@@ -119,7 +120,7 @@ fun StandingsTable(
                     Num(l.played, numStyle)
                 }
                 Text(
-                    "${l.points}", style = numStyle.copy(color = c.text, fontWeight = FontWeight.Bold, textAlign = TextAlign.End),
+                    "${l.points}", style = AppTheme.score.copy(color = c.text, fontSize = 15.sp, textAlign = TextAlign.End),
                     modifier = Modifier.width(30.dp),
                 )
             }

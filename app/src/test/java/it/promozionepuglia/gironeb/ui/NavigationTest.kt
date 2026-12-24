@@ -96,7 +96,7 @@ class NavigationTest {
     }
 
     private fun isMatchShown() =
-        compose.onAllNodesWithText("Le squadre in classifica").fetchSemanticsNodes().isNotEmpty()
+        compose.onAllNodesWithText("LE SQUADRE IN CLASSIFICA").fetchSemanticsNodes().isNotEmpty()
 
     @Test
     fun tappingAMatchOpensItsDetail() {
@@ -141,6 +141,6 @@ class NavigationTest {
         clickTab("Gol")
         compose.onNodeWithText("Secka").performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("Gol partita per partita").assertExists()
+        compose.onNodeWithText("GOL PARTITA PER PARTITA").assertExists()
     }
 }

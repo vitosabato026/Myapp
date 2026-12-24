@@ -104,7 +104,7 @@ fun HomeScreen(
         }
         // Se il big match è in corso è già tra le partite in diretta.
         if (big != null && !big.isLive) item {
-            Card(Modifier.clickable { onMatchClick(big) }) {
+            Card(Modifier.clickable { onMatchClick(big) }, highlight = true) {
                 Row(Modifier.fillMaxWidth()) {
                     Text(
                         if (big.isPlayed) "${round}ª giornata · Big match" else "${round}ª giornata · Prossimo big match",
@@ -116,7 +116,7 @@ fun HomeScreen(
                     BigMatchTeam(big.homeKey, snapshot, onTeamClick, Modifier.weight(1f))
                     Text(
                         if (big.isPlayed) "${big.homeGoals} - ${big.awayGoals}" else "VS",
-                        fontSize = 28.sp, fontWeight = FontWeight.Bold, color = if (big.isPlayed) c.text else c.muted,
+                        style = AppTheme.score.copy(fontSize = 34.sp), color = if (big.isPlayed) c.text else c.muted,
                     )
                     BigMatchTeam(big.awayKey, snapshot, onTeamClick, Modifier.weight(1f))
                 }
@@ -188,7 +188,7 @@ private fun FavoriteCard(snapshot: LeagueSnapshot, key: String, onTeamClick: (St
     val current = all.firstOrNull { it.isLive } ?: all.firstOrNull { !it.isPlayed }
     val last = all.lastOrNull { it.isPlayed }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Card(Modifier.clickable { onTeamClick(key) }, padding = 14.dp) {
+        Card(Modifier.clickable { onTeamClick(key) }, padding = 14.dp, highlight = true) {
             Text("LA MIA SQUADRA", color = c.accent, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
             Row(
                 Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically,
@@ -253,7 +253,7 @@ private fun StatTile(
 ) {
     Card(modifier.clickable(onClick = onClick), padding = 14.dp) {
         Text(label, color = AppTheme.colors.muted, style = MaterialTheme.typography.labelMedium)
-        Text(value, color = valueColor, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+        Text(value, color = valueColor, style = AppTheme.score.copy(fontSize = 34.sp))
         Text(line1, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(line2, color = AppTheme.colors.muted, style = MaterialTheme.typography.bodySmall, maxLines = 1)
     }

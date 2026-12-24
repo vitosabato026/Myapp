@@ -61,7 +61,7 @@ class AppViewModel(
     val state: StateFlow<UiState> = _state.asStateFlow()
 
     val themeMode: StateFlow<ThemeMode> =
-        settings.themeMode.stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.SYSTEM)
+        settings.themeMode.stateIn(viewModelScope, SharingStarted.Eagerly, ThemeMode.DARK)
 
     val goalAlerts: StateFlow<GoalAlerts> =
         settings.goalAlerts.stateIn(viewModelScope, SharingStarted.Eagerly, GoalAlerts.All)

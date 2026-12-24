@@ -199,7 +199,7 @@ private fun News(news: List<NewsItem>) {
 @Composable
 private fun Header(m: Match, snapshot: LeagueSnapshot, onTeamClick: (String) -> Unit) {
     val c = AppTheme.colors
-    Card {
+    Card(highlight = true) {
         Text(
             "${m.round}ª giornata · ${formatKickoff(m.kickoff)}",
             color = c.muted, style = MaterialTheme.typography.labelMedium,
@@ -210,7 +210,7 @@ private fun Header(m: Match, snapshot: LeagueSnapshot, onTeamClick: (String) -> 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     if (m.hasScore) "${m.homeGoals} - ${m.awayGoals}" else "VS",
-                    fontSize = 32.sp, fontWeight = FontWeight.Bold,
+                    style = AppTheme.score.copy(fontSize = 40.sp),
                     color = when {
                         m.isLive -> c.live
                         m.hasScore -> c.text
