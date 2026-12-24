@@ -5,6 +5,9 @@
     <!-- La posizione approssimativa basta: il modello dei pollini ha una griglia di circa 10 km -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <!-- Avviso quando la parietaria è alta (Android 13+ chiede il permesso) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <uses-feature android:name="android.hardware.location" android:required="false" />
 
     <application

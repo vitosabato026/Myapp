@@ -22,9 +22,6 @@ import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import androidx.webkit.WebViewAssetLoader
 import org.json.JSONObject
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URI
 import java.util.concurrent.Executors
 
 /**
@@ -36,7 +33,11 @@ import java.util.concurrent.Executors
  *
  * Fornisce anche gli scaricamenti dal servizio POLLnet di ISPRA, che rifiuta le
  * richieste fatte dal browser (CORS): AndroidRete.scarica(id, url) -> reteRisposta(id, ok, testo).
- * Sono ammessi solo gli host in HOST_CONSENTITI.
+ * Sono ammessi solo gli host in Avvisi.HOST_CONSENTITI.
+ *
+ * Avviso parietaria alta (vedi Avvisi.kt): AndroidAvvisi.stato() restituisce il JSON
+ * {attivi, permesso, luogo}; AndroidAvvisi.attiva(sì/no) risponde con avvisiAggiornati(attivi, messaggio);
+ * AndroidAvvisi.salvaLuogo(...) indica la località da controllare.
  */
 class MainActivity : Activity() {
 
@@ -72,6 +73,7 @@ class MainActivity : Activity() {
             }
             addJavascriptInterface(Ponte(), "AndroidPosizione")
             addJavascriptInterface(Rete(), "AndroidRete")
+            addJavascriptInterface(PonteAvvisi(), "AndroidAvvisi")
         }
 
         val contenitore = FrameLayout(this).apply { addView(webView) }
@@ -106,7 +108,7 @@ class MainActivity : Activity() {
         fun scarica(id: String, url: String) {
             rete.execute {
                 val (ok, testo) = try {
-                    true to leggi(url)
+                    true to Avvisi.leggi(url)
                 } catch (e: Exception) {
                     false to (e.message ?: e.javaClass.simpleName)
                 }
@@ -117,20 +119,37 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun leggi(indirizzo: String): String {
-        val url = URI(indirizzo).toURL()
-        if (url.protocol != "https" || url.host !in HOST_CONSENTITI) throw IOException("Host non consentito")
-        val connessione = url.openConnection() as HttpURLConnection
-        connessione.connectTimeout = 15_000
-        connessione.readTimeout = 30_000
-        try {
-            if (connessione.responseCode != HttpURLConnection.HTTP_OK) {
-                throw IOException("HTTP ${connessione.responseCode}")
+    private inner class PonteAvvisi {
+        @JavascriptInterface
+        fun stato(): String = Avvisi.stato(this@MainActivity)
+
+        @JavascriptInterface
+        fun attiva(si: Boolean) {
+            runOnUiThread {
+                if (si && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), RICHIESTA_NOTIFICHE)
+                } else {
+                    impostaAvvisi(si)
+                }
             }
-            return connessione.inputStream.bufferedReader().use { it.readText() }
-        } finally {
-            connessione.disconnect()
         }
+
+        @JavascriptInterface
+        fun salvaLuogo(lat: Double, lon: Double, quota: Double, nome: String, europa: Boolean) =
+            Avvisi.salvaLuogo(this@MainActivity, lat, lon, quota, nome, europa)
+    }
+
+    private fun impostaAvvisi(si: Boolean) {
+        val permesso = Avvisi.permessoNotifiche(this)
+        Avvisi.imposta(this, si && permesso)
+        val messaggio = when {
+            !si -> ""
+            permesso -> ""
+            else -> getString(R.string.errore_notifiche)
+        }
+        eseguiJs("avvisiAggiornati(${si && permesso}, ${JSONObject.quote(messaggio)})")
     }
 
     private fun haPermesso() =
@@ -139,6 +158,10 @@ class MainActivity : Activity() {
     override fun onRequestPermissionsResult(
         requestCode: Int, permissions: Array<out String>, grantResults: IntArray
     ) {
+        if (requestCode == RICHIESTA_NOTIFICHE) {
+            impostaAvvisi(true)
+            return
+        }
         if (requestCode != RICHIESTA_PERMESSO) return
         if (haPermesso()) avviaLocalizzazione() else inviaErrore(getString(R.string.errore_permesso))
     }
@@ -214,7 +237,7 @@ class MainActivity : Activity() {
         const val RICHIESTA_PERMESSO = 1
         const val TIMEOUT_MS = 30_000L
         const val VALIDITA_ULTIMA_MS = 15 * 60_000L
-        val HOST_CONSENTITI = setOf("sdi.isprambiente.it")
+        const val RICHIESTA_NOTIFICHE = 2
         val PROVIDER = listOf("fused", LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
     }
 }

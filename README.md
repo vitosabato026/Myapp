@@ -46,6 +46,9 @@ Due accortezze sui dati POLLnet, gestite automaticamente:
   polline o spora, quindi questi giorni sono considerati non misurati;
 - alcuni record hanno date future (errori di inserimento) e vengono scartati.
 
+Nell'app Android puoi attivare l'**avviso "parietaria alta"**: una notifica sul telefono
+quando il livello diventa alto (vedi sotto).
+
 Polveri e inquinanti non sono allergeni, ma irritano le vie respiratorie e peggiorano asma e
 rinite allergica.
 
@@ -63,13 +66,14 @@ animali, alimenti, farmaci, punture d'insetto): non hanno un bollettino.
 
 L'app usa il **servizio di localizzazione dello smartphone** per mostrare subito il bollettino
 del luogo in cui ti trovi. Scarica l'APK già compilato da
-[`dist/BollettinoAllergie-1.2.apk`](dist/BollettinoAllergie-1.2.apk).
+[`dist/BollettinoAllergie-1.3.apk`](dist/BollettinoAllergie-1.3.apk).
 
-| Parietaria misurata (Napoli) | Le mie allergie | Profilo personale | Tema scuro |
-|---|---|---|---|
-| ![](android/screenshots/app_parietaria.png) | ![](android/screenshots/app_allergie.png) | ![](android/screenshots/app_filtro.png) | ![](android/screenshots/app_dark.png) |
+| Parietaria misurata (Napoli) | Avviso parietaria alta | Le mie allergie | Profilo personale | Tema scuro |
+|---|---|---|---|---|
+| ![](android/screenshots/app_parietaria.png) | ![](android/screenshots/app_avviso.png) | ![](android/screenshots/app_allergie.png) | ![](android/screenshots/app_filtro.png) | ![](android/screenshots/app_dark.png) |
 
-*Il primo screenshot usa i dati reali del 24 ottobre 2026; gli altri i dati simulati di Roma a
+*Il primo screenshot usa i dati reali del 24 ottobre 2026; il secondo è del 24 dicembre, con il
+servizio POLLnet momentaneamente non raggiungibile; gli altri usano i dati simulati di Roma a
 maggio (vedi Esempi).*
 
 **Installazione:** apri il file `.apk` sul telefono (Android 8.0 o successivo) e consenti
@@ -89,12 +93,32 @@ permesso di posizione.
   ricordata, anche quella fatta con la versione 1.0);
 - supporta tema chiaro e scuro.
 
+**Avviso parietaria alta:** attiva *Avvisami quando la parietaria è alta* e l'app ti manda una
+notifica quando il livello della parietaria diventa alto. Su Android 13 e successivi chiede il
+permesso di inviare notifiche.
+- Il controllo avviene in background **ogni 12 ore**, quando c'è rete, e subito dopo
+  l'attivazione (Android `WorkManager`: continua anche dopo il riavvio del telefono).
+- Riguarda l'**ultima località consultata** nell'app, cercata o rilevata con il GPS. In questo
+  modo non serve il permesso di posizione in background. Se consulti un altro luogo, l'avviso
+  passa a quello.
+- Il livello è calcolato come nel bollettino: la misura della stazione POLLnet più vicina
+  (alto da 70 granuli/m³ di media nell'ultima settimana misurata), oppure, senza stazione, la
+  stima dal calendario pollinico.
+- La notifica arriva **solo quando il livello diventa alto**, non a ogni controllo. Se resta
+  alto, arriva di nuovo solo con una nuova settimana di misure. Con la sola stima arriva una
+  volta per stagione, finché il livello non scende.
+- Se il servizio POLLnet non risponde, il controllo viene ripetuto più tardi, senza ripiegare
+  sulla stima: così una rete instabile non genera avvisi sbagliati.
+
 **Come è fatta:** un'app nativa in Kotlin (`android/`) che ottiene la posizione dal
 `LocationManager` di Android e la passa all'interfaccia web contenuta nell'app
 (`android/app/src/main/assets/www/`). L'interfaccia interroga direttamente Open-Meteo dal
 telefono: non serve alcun server. Il servizio POLLnet di ISPRA rifiuta le richieste fatte da
 una pagina web (CORS), quindi le sue misure vengono scaricate dal codice nativo, che accetta
-solo quell'indirizzo; l'elenco delle stazioni resta in memoria per una settimana. Il nome
+solo quell'indirizzo; l'elenco delle stazioni resta in memoria per una settimana. Il controllo in background
+(`Avvisi.kt`, `Parietaria.kt`) gira senza interfaccia, quindi ripete in Kotlin il calcolo
+della parietaria; i test JVM verificano che dia gli stessi risultati di `pollnet.js` e
+`bollettino.js`. Il nome
 della località viene da BigDataCloud (reverse geocoding gratuito, senza chiave). Il catalogo
 degli allergeni (`bollettino_allergie/catalogo/allergeni.json`) è condiviso con il pacchetto
 Python e viene copiato nell'APK durante la build; la logica (`bollettino.js`, `pollnet.js`)
@@ -109,8 +133,10 @@ echo "sdk.dir=/percorso/android-sdk" > local.properties   # oppure ANDROID_HOME
 # -> app/build/outputs/apk/debug/app-debug.apk
 ```
 
-L'APK in `dist/` è firmato con una chiave di debug, quindi va bene per installarlo a mano ma
-non per il Play Store. Per pubblicarlo serve una build `release` firmata con una tua chiave.
+L'APK in `dist/` è firmato con la chiave di debug `android/app/debug.keystore` (password
+pubblica `android`), sempre la stessa, così ogni versione si installa sopra la precedente. Va bene
+per installarlo a mano ma non per il Play Store. La 1.3 è la prima con questa chiave: se hai una
+versione precedente, disinstallala prima di installare la 1.3. Per pubblicarlo serve una build `release` firmata con una tua chiave.
 
 ## Come si usa
 
@@ -233,6 +259,7 @@ dell'allergologo.
 ```bash
 python -m unittest -v                          # pacchetto Python
 node --test android/test/bollettino.test.js    # logica dell'app Android e confronto con Python
+(cd android && ./gradlew testDebugUnitTest)    # avviso parietaria (Kotlin) e confronto con l'app
 ```
 
 I test non richiedono la rete.

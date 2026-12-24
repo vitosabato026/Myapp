@@ -74,6 +74,11 @@
   .colonna span { display: block; width: 100%; border-radius: 4px 4px 0 0; }
   .colonna span.vuota { background: var(--border); }
   .colonna small { color: var(--muted); font-size: .7rem; margin-top: 2px; }
+  .avviso { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+  .avviso input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+  .avviso small { display: block; color: var(--muted); font-size: .8rem; }
+  .avviso small.errore { color: var(--alto); }
   footer { color: var(--muted); font-size: .75rem; margin-top: 20px; }
 </style>
 </head>
@@ -98,6 +103,11 @@
     <div id="filtri"></div>
     <p class="nota">Nessuna selezione = tutti. <sup>*</sup> senza previsione: misura della stazione POLLnet più vicina, se disponibile, altrimenti stima dal calendario pollinico.</p>
   </details>
+
+  <label id="avvisi-box" class="avviso" hidden>
+    <input type="checkbox" id="avvisi">
+    <span><b>Avvisami quando la parietaria è alta</b><small id="avvisi-nota"></small></span>
+  </label>
 
   <div class="luogo"><span id="luogo-nome"></span><span id="luogo-fonte"></span></div>
   <div id="stato" hidden></div>

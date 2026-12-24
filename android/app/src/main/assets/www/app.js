@@ -121,6 +121,7 @@
         forecast_days: $('giorni').value, timezone: 'auto',
       });
       memoria.scrivi('ultimoLuogo', { lat: luogo.lat, lon: luogo.lon, quota: luogo.quota, nome: luogo.nome });
+      salvaLuogoAvvisi(luogo);
       mostra();
     } catch (e) {
       stato(`Impossibile scaricare il bollettino: ${e.message}. Controlla la connessione.`, true);
@@ -262,6 +263,39 @@
       stato(messaggio, true);
     }
   };
+
+  // --- avviso parietaria alta (solo nell'app Android, vedi Avvisi.kt) ---
+
+  // La località controllata in background è l'ultima consultata: così non serve la posizione in background
+  function salvaLuogoAvvisi(luogo) {
+    if (!window.AndroidAvvisi) return;
+    // la stima dal calendario vale solo dove il modello europeo dei pollini ha dati
+    const europa = catalogo.allergeni.some((a) => a.categoria === 'pollini' && a.variabile &&
+      (ultimiDati.hourly?.[a.variabile] || []).some((v) => v != null));
+    window.AndroidAvvisi.salvaLuogo(luogo.lat, luogo.lon, luogo.quota || 0, (luogo.nome || '').split(',')[0], europa);
+    aggiornaAvvisi();
+  }
+
+  function aggiornaAvvisi(errore) {
+    if (!window.AndroidAvvisi) return;
+    const s = JSON.parse(window.AndroidAvvisi.stato());
+    const dove = s.luogo ? `${s.luogo} (l'ultima località consultata)` : "l'ultima località consultata";
+    $('avvisi-box').hidden = false;
+    $('avvisi').checked = s.attivi;
+    const problema = errore || (s.attivi && !s.permesso
+      ? 'Le notifiche sono disattivate nelle impostazioni del telefono.' : '');
+    $('avvisi-nota').textContent = problema || (s.attivi
+      ? `Attivo: controllo ogni 12 ore per ${dove}.`
+      : 'Una notifica quando la parietaria raggiunge il livello alto nell\'ultima località consultata.');
+    $('avvisi-nota').classList.toggle('errore', Boolean(problema));
+  }
+
+  window.avvisiAggiornati = function (attivi, messaggio) {
+    aggiornaAvvisi(messaggio);
+  };
+  $('avvisi').addEventListener('change', (e) => window.AndroidAvvisi?.attiva(e.target.checked));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) aggiornaAvvisi(); });
+  aggiornaAvvisi();
 
   // --- filtri e ricerca ---
 

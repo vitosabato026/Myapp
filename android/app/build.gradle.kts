@@ -13,8 +13,19 @@ android {
         applicationId = "it.bollettinoallergie"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
+    }
+
+    // Chiave di debug fissa nel repository (password pubblica "android"): così ogni build si installa
+    // sopra la precedente. Solo per l'installazione manuale; per il Play Store serve una chiave privata.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
@@ -25,6 +36,9 @@ android {
     lint {
         disable += "Typos" // il controllo ortografico è in inglese, i testi sono in italiano
         warningsAsErrors = false
+    }
+    testOptions {
+        unitTests.all { it.systemProperty("esempi", rootProject.file("../esempi/dati").absolutePath) }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -40,6 +54,9 @@ kotlin {
 
 dependencies {
     implementation("androidx.webkit:webkit:1.18.0")
+    implementation("androidx.work:work-runtime:2.12.0")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20261213") // l'org.json di android.jar nei test è solo uno stub
 }
 
 // Il catalogo degli allergeni è condiviso con il pacchetto Python: lo copiamo negli asset
